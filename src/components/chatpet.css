@@ -1,0 +1,314 @@
+
+/* Floating assistant container */
+.chatpet-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+}
+
+/* Chat window */
+.chatpet-window {
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid #e9dcc5;
+  border-radius: 24px;
+  background: #fffcf5;
+  box-shadow: 0 15px 50px rgba(23, 61, 48, 0.18);
+}
+
+/* Header */
+.chatpet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  color: white;
+  background: linear-gradient(to right, #173d30, #24664c);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chatpet-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chatpet-avatar {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chatpet-avatar-robot {
+  transform: scale(0.75);
+}
+
+/* Messages */
+.chatpet-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #fff9ef;
+}
+
+/* Floating robot button */
+.chatpet-trigger {
+  position: relative;
+  display: flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 300ms ease;
+}
+
+.chatpet-trigger:hover {
+  transform: scale(1.1);
+}
+
+.chatpet-trigger:focus-visible {
+  outline: 2px solid #c99a47;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Robot */
+.tiny-robot {
+  position: relative;
+  width: 58px;
+  height: 68px;
+  flex-shrink: 0;
+  animation: tinyDance 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgba(23, 61, 48, 0.25));
+}
+
+/* Robot head */
+.robot-head {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  width: 44px;
+  height: 39px;
+  border-radius: 15px 15px 13px 13px;
+  background: linear-gradient(145deg, #3d8066, #176047 65%, #0b4735);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.35),
+    0 3px 5px rgba(20, 60, 40, 0.3);
+}
+
+.robot-head::before,
+.robot-head::after {
+  position: absolute;
+  top: -3px;
+  width: 15px;
+  height: 12px;
+  content: "";
+  background: #43876b;
+  border-radius: 10px 10px 3px 3px;
+}
+
+.robot-head::before {
+  left: 5px;
+}
+
+.robot-head::after {
+  right: 5px;
+}
+
+/* Robot face */
+.robot-face {
+  position: absolute;
+  inset: 9px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  background: #173d30;
+  color: #ffe4a3;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.robot-eye {
+  text-shadow: 0 0 7px #f4c66a;
+}
+
+/* Antenna */
+.robot-antenna {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  z-index: 3;
+  width: 3px;
+  height: 9px;
+  background: #d7a84d;
+}
+
+.robot-antenna span {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f6cb72;
+  box-shadow: 0 0 9px #e8b64f;
+}
+
+/* Robot body */
+.robot-body {
+  position: absolute;
+  top: 47px;
+  left: 17px;
+  width: 25px;
+  height: 15px;
+  border-radius: 7px;
+  background: linear-gradient(#e9c77f, #bd8d3d);
+  color: #173d30;
+  text-align: center;
+  line-height: 14px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Arms */
+.robot-arm {
+  position: absolute;
+  top: 49px;
+  width: 8px;
+  height: 13px;
+  border-radius: 7px;
+  background: #398066;
+}
+
+.robot-arm-left {
+  left: 8px;
+  transform: rotate(20deg);
+}
+
+.robot-arm-right {
+  right: 8px;
+  transform: rotate(-20deg);
+}
+
+/* Feet */
+.robot-foot {
+  position: absolute;
+  top: 59px;
+  width: 10px;
+  height: 9px;
+  border-radius: 5px;
+  background: #176047;
+}
+
+.robot-foot-left {
+  left: 18px;
+}
+
+.robot-foot-right {
+  right: 18px;
+}
+
+/* Dancing animation */
+@keyframes tinyDance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  25% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+
+  50% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  75% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+/* Status glow */
+.robot-status {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fffcf5;
+  border-radius: 50%;
+  background: #d6a84b;
+  animation: robotGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes robotGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(218, 169, 76, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 13px rgba(218, 169, 76, 0.9);
+  }
+}
+
+/* Tooltip */
+.chatpet-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: 80px;
+  width: 176px;
+  padding: 8px 12px;
+  pointer-events: none;
+  border: 1px solid #e9dcc5;
+  border-radius: 12px;
+  background: #173d30;
+  color: #fff9ef;
+  font-size: 12px;
+  opacity: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: opacity 200ms ease;
+}
+
+.chatpet-trigger:hover .chatpet-tooltip {
+  opacity: 1;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .tiny-robot,
+  .robot-status {
+    animation: none;
+  }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .chatpet-container {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chatpet-window {
+    width: calc(100vw - 24px);
+    height: min(520px, 75svh);
+  }
+}
