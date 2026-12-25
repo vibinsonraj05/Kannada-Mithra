@@ -151,6 +151,10 @@ The main objective of KannadaMitra is to make Kannada language learning accessib
 
 By combining translation, image recognition, and interactive learning, the application provides users with an engaging way to explore and practice Kannada.
 
+## Deployment Link
+
+https://kannada-mithra.vercel.app/
+
 ## 🔮 Future Improvements
 
 - Personalized learning paths.
